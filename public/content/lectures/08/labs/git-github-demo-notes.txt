@@ -1,0 +1,8 @@
+As part of the lab we walk through a demo of how to install git and how to signup on github.com, and see how to create a special repo.
+Then we create a repo on GitHub and cover each and everything in detail.
+How a professional repo looks like? 
+which files a good repository must have? 
+what each file means? 
+How to create a pull request? 
+How to contribute to open source repo?
+How to run a GitHub repo? as a demo we run alien-invasion-game
