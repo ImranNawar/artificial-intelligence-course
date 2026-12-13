@@ -7,10 +7,10 @@ export default function Footer() {
       <div className="page-shell grid gap-8 py-10 sm:grid-cols-3">
         <div>
           <p className="font-heading text-lg font-bold">{course.title}</p>
-          <p className="mt-2 text-sm text-white/70">
-            Lectures, labs, and projects from {deliveries.length} course deliveries —{' '}
-            {totalStudents} students trained with NAVTTC, Huawei, and the Prime Minister&rsquo;s
-            Special Initiative for Youth.
+          <p className="mt-2 text-sm leading-relaxed text-white/70">
+            Lectures, labs, and projects from {deliveries.length} course deliveries. {totalStudents}{' '}
+            students trained with NAVTTC, Huawei, and the Prime Minister&rsquo;s Special Initiative
+            for Youth.
           </p>
         </div>
         <div>
@@ -31,14 +31,15 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">Use</p>
-          <p className="mt-3 text-sm text-white/70">
-            Free for personal learning. Give credit to the repository if you share the material.
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-white/50">License &amp; Use</p>
+          <p className="mt-3 text-sm leading-relaxed text-white/70">
+            Free for personal learning and self-study. Please credit the repository when sharing or
+            reusing the material.
           </p>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/50">
-        Instructor {course.instructor}
+      <div className="border-t border-white/10 py-4 text-center text-xs text-white/55">
+        Instructor: {course.instructor}
       </div>
     </footer>
   )

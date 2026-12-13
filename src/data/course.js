@@ -25,8 +25,14 @@ function fileItem(id, folder, filename, title, size) {
   }
 }
 
-function linkItem(title, url, note) {
-  return { kind: 'link', title, url, note }
+function linkItem(title, url, note, recordingUrl) {
+  return {
+    kind: 'link',
+    title,
+    url,
+    note,
+    ...(recordingUrl ? { recordingUrl } : {}),
+  }
 }
 
 export const course = {
@@ -36,7 +42,7 @@ export const course = {
   instructor: 'Imran Nawar',
   repo: 'https://github.com/ImranNawar/artificial-intelligence-course',
   blurb:
-    'A practical path from Python and data analysis to machine learning, neural networks, computer vision, NLP, cloud AI services, generative AI, and agentic systems — with the labs and projects used across every delivery.',
+    'A practical path from Python and data analysis to machine learning, deep learning, computer vision, NLP, and cloud AI services.',
 }
 
 export const deliveries = [
@@ -46,28 +52,28 @@ export const deliveries = [
     partner: "Prime Minister's Special Initiative for Youth · NAVTTC",
     students: 20,
     period: 'Dec 2024 - Mar 2025',
-    note: 'The first full delivery — the core machine learning and deep learning track.',
+    note: 'The first version of the content developed while delievering this course, from python to deep learning.',
   },
   {
-    program: 'HCCDA-AI — Huawei Cloud Certified Developer Associate, Artificial Intelligence',
+    program: 'HCCDA-AI: Huawei Cloud Certified Developer Associate (AI)',
     venue: 'Corvit Networks, Islamabad',
     partner: 'Huawei · NAVTTC',
     students: 50,
     period: 'May 2025 - Aug 2025',
-    note: 'Huawei Cloud AI services, ModelArts and KooLabs joined the curriculum.',
+    note: 'The course content refined further and added Huawei Cloud AI services, ModelArts, and KooLabs to the curriculum.',
   },
   {
-    program: 'HCCDA-AI — Huawei Cloud Certified Developer Associate, Artificial Intelligence',
+    program: 'HCCDA-AI: Huawei Cloud Certified Developer Associate (AI)',
     venue: 'MetaPi Technologies, Mardan',
     partner: 'Huawei · NAVTTC',
     students: 50,
     period: 'Sep 2026 - Dec 2026',
-    note: 'The latest delivery — extends the course with generative AI, transformers, and agentic AI.',
+    note: 'The latest delivery, where the course content refined further again and added some new topics and lectures.',
   },
 ]
 
 export const originNote =
-  'The first versions of several lectures were created at the Digital Image Processing Lab, Islamia College Peshawar. Across the deliveries above they took their final structure and were refined and completed — with thanks to the many quality resources shared openly on the internet.'
+  'The earliest versions of several lectures started at the Digital Image Processing Lab, Islamia College Peshawar. Across these deliveries, they were refined and completed with help from open educational resources shared online.'
 
 export const quizzes = [
   { id: 'quiz-1', title: 'Quiz I', url: asset('content/quizzes/quiz-1.pdf') },
@@ -80,38 +86,47 @@ export const quizzes = [
 export const topics = [
   {
     title: 'Python programming',
+    moduleId: 'python',
     summary: 'Syntax, control flow, functions, object-oriented design, exceptions, and files.',
   },
   {
     title: 'EDA libraries',
-    summary: 'NumPy, Pandas, Matplotlib, Seaborn, and Plotly for analysis and plots.',
+    moduleId: 'eda',
+    summary: 'NumPy, Pandas, Matplotlib, Seaborn, and Plotly for analysis and visualaizations.',
   },
   {
     title: 'Machine Learning',
+    moduleId: 'ml',
     summary: 'Regression, classification, regularization, and scikit-learn pipelines.',
   },
   {
     title: 'Artificial Neural Networks',
-    summary: 'Neurons, forward and back propagation, and classification labs.',
+    moduleId: 'dl',
+    summary: 'Artificial Neuron, forward and back propagation, and classification labs.',
   },
   {
     title: 'Deep Learning & Computer Vision',
+    moduleId: 'cv',
     summary: 'CNNs, transfer learning, object detection, segmentation, and tracking.',
   },
   {
     title: 'Sequence Learning & NLP',
+    moduleId: 'nlp',
     summary: 'RNN, LSTM, GRU, NLP pipelines, and sentiment analysis.',
   },
   {
     title: 'Huawei Cloud AI Services',
-    summary: 'ModelArts, KooLabs, EI APIs, and cloud labs on Huawei Cloud.',
+    moduleId: 'huawei',
+    summary: 'ModelArts, KooLabs, and cloud labs on Huawei Cloud.',
   },
   {
     title: 'Generative AI',
+    moduleId: 'genai',
     summary: 'Google AI Studio, Gemini APIs, and applied generation projects.',
   },
   {
     title: 'Agentic AI',
+    moduleId: 'genai',
     summary: 'Tools, agents, and building a research agent.',
   },
 ]
@@ -148,9 +163,9 @@ export const lectures = [
     summary: 'Environment setup (Anaconda), variables, data types, conditionals, and loops.',
     slides: [{ label: 'Slides', url: lectureFile('02', 'lecture-02.pdf') }],
     labs: [
-      fileItem('02', 'labs', 'lab_python_fundamentals_1.ipynb', 'Lab 1 — Getting started'),
-      fileItem('02', 'labs', 'lab_python_fundamentals_2.ipynb', 'Lab 2 — Data types and operators'),
-      fileItem('02', 'labs', 'lab_python_fundamentals_3.ipynb', 'Lab 3 — Control flow'),
+      fileItem('02', 'labs', 'lab_python_fundamentals_1.ipynb', 'Lab 1: Getting started'),
+      fileItem('02', 'labs', 'lab_python_fundamentals_2.ipynb', 'Lab 2: Data types and operators'),
+      fileItem('02', 'labs', 'lab_python_fundamentals_3.ipynb', 'Lab 3: Control flow'),
     ],
     practice: [
       fileItem('02', 'practice', 'practice_1.ipynb', 'Practice 1'),
@@ -160,24 +175,24 @@ export const lectures = [
   },
   {
     id: '03',
-    title: 'Python Fundamentals II — Functions & OOP',
+    title: 'Python Fundamentals II: Functions & OOP',
     summary: 'Functions, arguments, classes, objects, inheritance, and the Method Resolution Order.',
     slides: [{ label: 'Slides', url: lectureFile('03', 'lecture-03.pdf') }],
     labs: [
-      fileItem('03', 'labs', 'lab_python_fundamentals_4.ipynb', 'Lab 4 — Functions'),
-      fileItem('03', 'labs', 'lab_python_fundamentals_5.ipynb', 'Lab 5 — Classes and objects'),
-      fileItem('03', 'labs', 'lab_python_fundamentals_6.ipynb', 'Lab 6 — Inheritance'),
+      fileItem('03', 'labs', 'lab_python_fundamentals_4.ipynb', 'Lab 4: Functions'),
+      fileItem('03', 'labs', 'lab_python_fundamentals_5.ipynb', 'Lab 5: Classes and objects'),
+      fileItem('03', 'labs', 'lab_python_fundamentals_6.ipynb', 'Lab 6: Inheritance'),
       fileItem('03', 'labs', 'MRO.ipynb', 'Method Resolution Order'),
     ],
     practice: [
-      fileItem('03', 'practice', 'practice_functions.ipynb', 'Practice — Functions'),
-      fileItem('03', 'practice', 'practice_oop1.ipynb', 'Practice — OOP'),
+      fileItem('03', 'practice', 'practice_functions.ipynb', 'Practice: Functions'),
+      fileItem('03', 'practice', 'practice_oop1.ipynb', 'Practice: OOP'),
     ],
     projects: [],
   },
   {
     id: '04',
-    title: 'Python Fundamentals III — OOP Pillars, Exceptions & Files',
+    title: 'Python Fundamentals III: OOP Pillars, Exceptions & Files',
     summary: 'Polymorphism, abstraction, encapsulation, exception handling, and file handling.',
     slides: [{ label: 'Slides', url: lectureFile('04', 'lecture-04.pdf') }],
     labs: [
@@ -185,11 +200,11 @@ export const lectures = [
       fileItem('04', 'labs', '_encapsulation.ipynb', 'Encapsulation'),
       fileItem('04', 'labs', '_abstration.ipynb', 'Abstraction'),
       fileItem('04', 'labs', 'exception_handling.ipynb', 'Exception handling'),
-      fileItem('04', 'labs', 'lab_python_fundamentals_7_polymorphism.ipynb', 'Lab 7 — Polymorphism'),
-      fileItem('04', 'labs', 'lab_python_fundamentals_8_exception_handling.ipynb', 'Lab 8 — Exception handling'),
-      fileItem('04', 'labs', 'lab_python_fundamentals_9_file_handling.ipynb', 'Lab 9 — File handling'),
+      fileItem('04', 'labs', 'lab_python_fundamentals_7_polymorphism.ipynb', 'Lab 7: Polymorphism'),
+      fileItem('04', 'labs', 'lab_python_fundamentals_8_exception_handling.ipynb', 'Lab 8: Exception handling'),
+      fileItem('04', 'labs', 'lab_python_fundamentals_9_file_handling.ipynb', 'Lab 9: File handling'),
     ],
-    practice: [fileItem('04', 'practice', 'practice_file_handling.ipynb', 'Practice — File handling')],
+    practice: [fileItem('04', 'practice', 'practice_file_handling.ipynb', 'Practice: File handling')],
     projects: [
       fileItem('04', 'projects', 'pdf_merger.py', 'PDF merger'),
       fileItem('04', 'projects', '_drink_water.py', 'Drink water reminder'),
@@ -207,7 +222,7 @@ export const lectures = [
       fileItem('05', 'labs', 'workflow.ipynb', 'NumPy workflow'),
       fileItem('05', 'labs', 'data.txt', 'Sample data (data.txt)'),
     ],
-    practice: [fileItem('05', 'practice', 'practice_numpy.ipynb', 'Practice — NumPy')],
+    practice: [fileItem('05', 'practice', 'practice_numpy.ipynb', 'Practice: NumPy')],
     projects: [],
   },
   {
@@ -221,8 +236,8 @@ export const lectures = [
       fileItem('06', 'labs', 'data.csv', 'Sample data (data.csv)'),
     ],
     practice: [
-      fileItem('06', 'practice', 'practice_pandas.ipynb', 'Practice — Pandas'),
-      fileItem('06', 'practice', 'task_eda_on_dataset.ipynb', 'Task — EDA on a dataset'),
+      fileItem('06', 'practice', 'practice_pandas.ipynb', 'Practice: Pandas'),
+      fileItem('06', 'practice', 'task_eda_on_dataset.ipynb', 'Task: EDA on a dataset'),
     ],
     projects: [],
   },
@@ -230,7 +245,7 @@ export const lectures = [
     id: '07',
     title: 'Data Visualization with Python',
     summary:
-      'Visualization libraries, basic and advanced plots, numeric, categorical, and time-series data, interactive Plotly charts, and image data visualization.',
+      'Basic and advanced plots for numeric, categorical, and time-series data, interactive Plotly charts, and image visualization.',
     slides: [{ label: 'Slides', url: lectureFile('07', 'lecture-07.pdf') }],
     labs: [
       fileItem('07', 'labs', 'data-visualization-code.zip', 'All visualization labs (9 notebooks + data & images)', '11.8 MB'),
@@ -240,10 +255,10 @@ export const lectures = [
   },
   {
     id: '08',
-    title: 'Introduction to Version Control — Git & GitHub',
-    summary: 'Repositories, commits, branches, .gitignore, contributing to open source, and the basic Git workflow.',
+    title: 'Introduction to Version Control: Git & GitHub',
+    summary: 'Repositories, commits, branches, .gitignore, open-source contributions, and the core Git workflow.',
     slides: [{ label: 'Slides', url: lectureFile('08', 'lecture-08.pdf') }],
-    labs: [fileItem('08', 'labs', 'git-github-demo-notes.txt', 'Demo walkthrough — Git install, GitHub signup, and running a repo')],
+    labs: [fileItem('08', 'labs', 'git-github-demo-notes.txt', 'Demo walkthrough: Git install, GitHub signup, and running a repo')],
     practice: [],
     projects: [],
   },
@@ -259,7 +274,7 @@ export const lectures = [
   {
     id: '10',
     title: 'Introduction to Machine Learning',
-    summary: 'Traditional programming vs ML, types of learning, the ML workflow, features, and evaluation.',
+    summary: 'Traditional programming vs. ML, types of learning, the ML workflow, features, and evaluation.',
     slides: [{ label: 'Slides', url: lectureFile('10', 'lecture-10.pdf') }],
     labs: [],
     practice: [],
@@ -267,7 +282,7 @@ export const lectures = [
   },
   {
     id: '11',
-    title: 'How Models Learn — Simple Linear Regression',
+    title: 'How Models Learn: Simple Linear Regression',
     summary: 'Hypothesis, cost function, and gradient descent, implemented from scratch on the ex2 dataset.',
     slides: [{ label: 'Slides', url: lectureFile('11', 'lecture-11.pdf') }],
     labs: [fileItem('11', 'labs', 'simple-linear-regression-code.zip', 'Simple linear regression code (notebook + ex2 data)', '72 KB')],
@@ -307,29 +322,29 @@ export const lectures = [
     summary: 'Data preprocessing, building and evaluating models, and implementing SVM, trees, and random forests.',
     slides: [{ label: 'Slides', url: lectureFile('15', 'lecture-15.pdf') }],
     labs: [
-      fileItem('15', 'labs', 'sklearn-models-implementation.zip', 'Scikit-learn implementations — preprocessing, simple/multiple/polynomial/logistic regression (6 notebooks + datasets)', '230 KB'),
+      fileItem('15', 'labs', 'sklearn-models-implementation.zip', 'Scikit-learn implementations: preprocessing and regression models (6 notebooks + datasets)', '230 KB'),
     ],
     practice: [],
     projects: [
-      fileItem('15', 'projects', 'house-price-prediction-project.zip', 'House price prediction — EDA, preprocessing, model, and Streamlit app', '300 KB'),
+      fileItem('15', 'projects', 'house-price-prediction-project.zip', 'House price prediction: EDA, preprocessing, model, and Streamlit app', '300 KB'),
     ],
   },
   {
     id: '16',
     title: 'Feature Descriptors, Face Detection & Classification Project',
     summary:
-      'Image fundamentals with OpenCV — ORB/SIFT feature descriptors, Hough transform, and Haar cascade face & eye detection — plus the ML classification project.',
+      'OpenCV image fundamentals (ORB/SIFT descriptors, Hough transform, Haar cascade face and eye detection) plus the ML classification project.',
     slides: [],
     task: {
-      title: 'Task — Machine Learning Projects',
+      title: 'Task: Machine Learning Projects',
       url: lectureFile('16', 'task/task-machine-learning.pdf'),
     },
     labs: [
-      fileItem('16', 'labs', 'feature-descriptors-face-detection.zip', 'Feature detection & matching, face detection, and eyes detection (notebooks + images + Haar cascades)', '3.5 MB'),
+      fileItem('16', 'labs', 'feature-descriptors-face-detection.zip', 'Feature matching, face detection, and eye detection (notebooks + images + Haar cascades)', '3.5 MB'),
     ],
     practice: [],
     projects: [
-      fileItem('16', 'projects', 'classification-project.zip', 'Image classification project — HOG + Logistic Regression/SVM, 3 classes, Streamlit app (includes dataset & trained model)', '51.2 MB'),
+      fileItem('16', 'projects', 'classification-project.zip', 'Image classification project: HOG + Logistic Regression/SVM, 3 classes, Streamlit app (includes dataset & trained model)', '51.2 MB'),
     ],
   },
   {
@@ -367,10 +382,10 @@ export const lectures = [
   {
     id: '20',
     title: 'Convolutional Neural Networks',
-    summary: 'Convolution, pooling, flatten and dense layers — with MNIST handwritten digit classification.',
+    summary: 'Convolution, pooling, flatten, and dense layers, applied to MNIST handwritten digit classification.',
     slides: [{ label: 'Slides', url: lectureFile('20', 'lecture-20.pdf') }],
     task: {
-      title: 'Task — CNN',
+      title: 'Task: CNN',
       url: lectureFile('20', 'task/task-cnn.pdf'),
     },
     labs: [
@@ -386,10 +401,28 @@ export const lectures = [
     slides: [{ label: 'Slides', url: lectureFile('21', 'lecture-21.pdf') }],
     labs: [],
     practice: [
-      fileItem('21', 'practice', 'Koolab01_Using_Numpy_Arrays.png', 'KooLab 01 — Using NumPy arrays'),
-      fileItem('21', 'practice', 'Koolab02_Using_Development_Tools_in_ModelArts_to_Learn_Python.png', 'KooLab 02 — Development tools in ModelArts'),
-      fileItem('21', 'practice', 'Koolab03_Goods_Recognition_in_Shopping_Malls_and_Supermarkets.png', 'KooLab 03 — Goods recognition in supermarkets'),
-      fileItem('21', 'practice', 'Koolab04_Rag_basics.png', 'KooLab 04 — RAG basics'),
+      fileItem('21', 'practice', 'Koolab01_Using_Numpy_Arrays.png', 'KooLab 01: Using NumPy arrays'),
+      linkItem(
+        'KooLab 01: Using NumPy Arrays',
+        'https://edu.huaweicloud.com/intl/en-us/lab/experiment-detail_2028',
+        'HCCDA-AI course lab · Practice on Huawei Cloud',
+        'https://drive.google.com/file/d/1Z-oLI8AF3baFr7lLaYQjOE2VALuvCHFE/view?usp=sharing',
+      ),
+      fileItem('21', 'practice', 'Koolab02_Using_Development_Tools_in_ModelArts_to_Learn_Python.png', 'KooLab 02: Development tools in ModelArts'),
+      linkItem(
+        'KooLab 02: Using Development Tools in ModelArts to Learn Python',
+        'https://edu.huaweicloud.com/intl/en-us/lab/experiment-detail_2029',
+        'HCCDA-AI course lab · Practice on Huawei Cloud',
+        'https://drive.google.com/file/d/1HIg3orGzJ7WwpRW_5Fg-uSEpgD1l7IIe/view?usp=sharing',
+      ),
+      fileItem('21', 'practice', 'Koolab03_Goods_Recognition_in_Shopping_Malls_and_Supermarkets.png', 'KooLab 03: Goods recognition in supermarkets'),
+      linkItem(
+        'KooLab 03: Goods Recognition in Shopping Malls and Supermarkets',
+        'https://edu.huaweicloud.com/intl/en-us/lab/experiment-detail_2031',
+        'HCCDA-AI course lab · Practice on Huawei Cloud',
+        'https://drive.google.com/file/d/12gQgKcyx0OgCoR6xiVqk7EmiNpisgnQG/view?usp=sharing',
+      ),
+      fileItem('21', 'practice', 'Koolab04_Rag_basics.png', 'KooLab 04: RAG basics'),
     ],
     projects: [],
   },
@@ -399,14 +432,14 @@ export const lectures = [
     summary: 'Pre-trained models, ImageNet families, ResNet, EfficientNet, MobileNet, and fine-tuning.',
     slides: [{ label: 'Slides', url: lectureFile('22', 'lecture-22.pdf') }],
     task: {
-      title: 'Task — Transfer Learning',
+      title: 'Task: Transfer Learning',
       url: lectureFile('22', 'task/task-transfer-learning.pdf'),
     },
     labs: [],
     practice: [],
     projects: [
-      fileItem('22', 'projects', 'pneumonia-classifier.zip', 'Pneumonia classifier — training, fine-tuned ResNet18, and Streamlit app', '40.8 MB'),
-      linkItem('Facial Emotion Recognition', 'https://github.com/ImranNawar/facial-emotion-recognition', 'VGG16, ResNet18, DenseNet121, ViT-B/16 and CLIP fine-tuned and compared — best model deployed in a Streamlit app.'),
+      fileItem('22', 'projects', 'pneumonia-classifier.zip', 'Pneumonia classifier: training, fine-tuned ResNet18, and Streamlit app', '40.8 MB'),
+      linkItem('Facial Emotion Recognition', 'https://github.com/ImranNawar/facial-emotion-recognition', 'Compares fine-tuned VGG16, ResNet18, DenseNet121, ViT-B/16, and CLIP, with the best model deployed in a Streamlit app.'),
     ],
   },
   {
@@ -419,29 +452,35 @@ export const lectures = [
     ],
     practice: [],
     projects: [
-      fileItem('23', 'projects', 'car-counter-project.zip', 'Car counter project — YOLO + SORT tracking', '18.6 MB'),
+      fileItem('23', 'projects', 'car-counter-project.zip', 'Car counter project: YOLO + SORT tracking', '18.6 MB'),
     ],
   },
   {
     id: '24',
     title: 'Object Detection Task & Fire Detection Project',
-    summary: 'An applied object-detection session: the assigned task and a complete fire-detection project.',
+    summary: 'An applied object-detection session featuring the assigned task and a complete fire-detection project.',
     slides: [],
     task: {
-      title: 'Task — Object Detection',
+      title: 'Task: Object Detection',
       url: lectureFile('24', 'task/task-object-detection.pdf'),
     },
     labs: [],
     practice: [
-      fileItem('24', 'practice', 'Koolab__Custom_Algorithm_for_Image_Rec.png', 'KooLab — Custom algorithm for image recognition'),
+      fileItem('24', 'practice', 'Koolab__Custom_Algorithm_for_Image_Rec.png', 'KooLab: Custom algorithm for image recognition'),
+      linkItem(
+        'KooLab: Custom Algorithm for Image Recognition',
+        'https://lab.huaweicloud.com/intl/en-us/testdetail_1875',
+        'HCCDA-AI course lab · Practice on Huawei Cloud',
+        'https://drive.google.com/file/d/1YeCerckyJD9WV0jL5APN5KDJNYZNR5Yr/view?usp=sharing',
+      ),
     ],
     projects: [
-      fileItem('24', 'projects', 'fire-detection-project.zip', 'Fire detection — YOLOv8n training, evaluation, and Streamlit app', '10.9 MB'),
+      fileItem('24', 'projects', 'fire-detection-project.zip', 'Fire detection: YOLOv8n training, evaluation, and Streamlit app', '10.9 MB'),
     ],
   },
   {
     id: '25',
-    title: 'Sequence Learning — RNN, LSTM & GRU',
+    title: 'Sequence Learning: RNN, LSTM & GRU',
     summary: 'Recurrent networks, backpropagation through time, LSTM and GRU cells, and combining CNNs with RNNs.',
     slides: [
       { label: 'Slides', url: lectureFile('25', 'lecture-25.pdf') },
@@ -449,7 +488,7 @@ export const lectures = [
       { label: 'LSTM notes', url: lectureFile('25', 'lstm-notes.pdf') },
     ],
     labs: [
-      fileItem('25', 'labs', 'activity-recognition.ipynb', 'Activity recognition — RNN vs LSTM vs GRU'),
+      fileItem('25', 'labs', 'activity-recognition.ipynb', 'Activity recognition: RNN vs. LSTM vs. GRU'),
       fileItem('25', 'labs', 'app.py', 'Activity recognition Streamlit app'),
     ],
     practice: [],
@@ -458,12 +497,12 @@ export const lectures = [
   {
     id: '26',
     title: 'Natural Language Processing',
-    summary: 'The history of NLP, its approaches, the NLP pipeline, and core tasks such as sentiment analysis.',
+    summary: 'The history of NLP, key approaches, the NLP pipeline, and core tasks such as sentiment analysis.',
     slides: [{ label: 'Slides', url: lectureFile('26', 'lecture-26.pdf') }],
     labs: [],
     practice: [],
     projects: [
-      fileItem('26', 'projects', 'sentiment-analysis-project.zip', 'Sentiment analysis — Word2Vec + LSTM (PyTorch) with a Streamlit app', '23.4 MB'),
+      fileItem('26', 'projects', 'sentiment-analysis-project.zip', 'Sentiment analysis: Word2Vec + LSTM (PyTorch) with a Streamlit app', '23.4 MB'),
     ],
   },
   {
@@ -474,9 +513,9 @@ export const lectures = [
     labs: [],
     practice: [],
     projects: [
-      fileItem('27', 'projects', 'pashto-writer.zip', 'PashtoWriter — Roman Pashto to proper Pashto with Gemini (Streamlit)', '0.6 MB'),
+      fileItem('27', 'projects', 'pashto-writer.zip', 'PashtoWriter: Roman Pashto to proper Pashto with Gemini (Streamlit)', '0.6 MB'),
       fileItem('27', 'projects', 'youtube-transcript-summarizer.zip', 'YouTube video transcript summarizer (Streamlit)'),
-      fileItem('27', 'projects', 'imagestory-ai.zip', 'ImageStory-AI — web app built in Google AI Studio (React + Gemini)'),
+      fileItem('27', 'projects', 'imagestory-ai.zip', 'ImageStory-AI: web app built in Google AI Studio (React + Gemini)'),
     ],
   },
   {
@@ -499,7 +538,7 @@ export const lectures = [
     labs: [],
     practice: [],
     projects: [
-      fileItem('29', 'projects', 'research-agent.zip', 'Project — research agent (Python)'),
+      fileItem('29', 'projects', 'research-agent.zip', 'Research agent project (Python)'),
     ],
   },
   {

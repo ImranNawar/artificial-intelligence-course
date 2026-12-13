@@ -30,7 +30,7 @@
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-navy;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-ember px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand;
   }
 
   .btn-navy {
@@ -44,6 +44,10 @@
   .surface-card {
     @apply rounded-2xl border border-navy/10 bg-white shadow-card;
   }
+
+  .inline-code {
+    @apply rounded bg-navy/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-navy;
+  }
 }
 
 .bg-grid {
@@ -55,8 +59,28 @@
   opacity: 0.7;
 }
 
+.hero-image-enter {
+  animation: hero-image-reveal 500ms ease-out both;
+}
+
+@keyframes hero-image-reveal {
+  from {
+    opacity: 0.65;
+    transform: scale(1.015);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-image-enter {
+    animation: none;
   }
 }

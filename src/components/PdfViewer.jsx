@@ -1,10 +1,22 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Download, Expand, ExternalLink, Minimize2 } from 'lucide-react'
 
-export default function PdfViewer({ src, title, heading = 'Lecture slides' }) {
+export default function PdfViewer({ id, src, title, heading = 'Lecture slides' }) {
   const frameRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
   const [fullscreen, setFullscreen] = useState(false)
+
+  useEffect(() => {
+    setLoaded(false)
+  }, [src])
+
+  useEffect(() => {
+    const handleFullscreenChange = () => {
+      setFullscreen(document.fullscreenElement === frameRef.current)
+    }
+    document.addEventListener('fullscreenchange', handleFullscreenChange)
+    return () => document.removeEventListener('fullscreenchange', handleFullscreenChange)
+  }, [])
 
   async function toggleFullscreen() {
     const node = frameRef.current
@@ -13,10 +25,8 @@ export default function PdfViewer({ src, title, heading = 'Lecture slides' }) {
     try {
       if (!document.fullscreenElement) {
         await node.requestFullscreen()
-        setFullscreen(true)
       } else {
         await document.exitFullscreen()
-        setFullscreen(false)
       }
     } catch {
       window.open(src, '_blank', 'noopener,noreferrer')
@@ -24,7 +34,7 @@ export default function PdfViewer({ src, title, heading = 'Lecture slides' }) {
   }
 
   return (
-    <section className="surface-card overflow-hidden">
+    <section id={id} className="surface-card scroll-mt-20 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy/10 px-4 py-3">
         <h2 className="font-heading text-lg font-bold text-navy">{heading}</h2>
         <div className="flex flex-wrap gap-2">
@@ -38,7 +48,7 @@ export default function PdfViewer({ src, title, heading = 'Lecture slides' }) {
           </a>
           <button type="button" onClick={toggleFullscreen} className="btn-navy !px-3 !py-2 text-xs">
             {fullscreen ? <Minimize2 size={15} /> : <Expand size={15} />}
-            Fullscreen
+            {fullscreen ? 'Exit' : 'Fullscreen'}
           </button>
         </div>
       </div>
@@ -48,16 +58,17 @@ export default function PdfViewer({ src, title, heading = 'Lecture slides' }) {
           <p className="absolute inset-0 grid place-items-center text-sm text-muted">Loading PDF…</p>
         )}
         <iframe
+          key={src}
           title={title}
           src={`${src}#toolbar=1&navpanes=0&view=FitH`}
-          className="h-[70vh] min-h-[420px] w-full bg-white"
+          className={fullscreen ? 'h-full w-full bg-white' : 'h-[70vh] min-h-[420px] w-full bg-white'}
           loading="lazy"
           onLoad={() => setLoaded(true)}
         />
       </div>
       <p className="px-4 py-3 text-xs text-muted">
-        The browser’s built-in PDF viewer is used so slides load only when this page opens. On some
-        phones, use Open if the preview is limited.
+        Slides load on demand using your browser&rsquo;s built-in PDF viewer. On phones, tap Open if
+        the inline preview is limited.
       </p>
     </section>
   )
