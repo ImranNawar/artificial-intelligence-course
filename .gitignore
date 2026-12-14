@@ -27,5 +27,6 @@ dist-ssr
 Thumbs.db
 
 # Raw course materials
-Lecture*/
+# Lecture*/
 notes.txt
+scripts/

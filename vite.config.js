@@ -10,6 +10,7 @@ function githubPagesSpa() {
       const dist = resolve(process.cwd(), 'dist')
       copyFileSync(resolve(dist, 'index.html'), resolve(dist, '404.html'))
       writeFileSync(resolve(dist, '.nojekyll'), '')
+      writeFileSync(resolve(dist, '.gitignore'), '')
     },
   }
 }

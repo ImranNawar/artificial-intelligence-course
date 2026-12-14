@@ -8,9 +8,7 @@ export default function Footer() {
         <div>
           <p className="font-heading text-lg font-bold">{course.title}</p>
           <p className="mt-2 text-sm leading-relaxed text-white/70">
-            Lectures, labs, and projects from {deliveries.length} course deliveries. {totalStudents}{' '}
-            students trained with NAVTTC, Huawei, and the Prime Minister&rsquo;s Special Initiative
-            for Youth.
+            Step-by-step AI course content: from Python basics to advanced ML and DL techniques.
           </p>
         </div>
         <div>
